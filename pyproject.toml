@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-multimodal-advanced-rag"
+version = "0.1.0"
+description = "A minimal multimodal RAG scaffold"
+requires-python = ">=3.10"
+dependencies = ["fastapi", "uvicorn"]
+
+[project.scripts]
+enterprise-multimodal-rag = "enterprise_multimodal_rag.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

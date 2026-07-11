@@ -1,0 +1,2 @@
+[console_scripts]
+enterprise-multimodal-rag = enterprise_multimodal_rag.cli:main

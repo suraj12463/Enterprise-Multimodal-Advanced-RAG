@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise Multimodal RAG</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.5; }
+      input, button { padding: 0.6rem; font-size: 1rem; }
+      #results { margin-top: 1rem; }
+      .card { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Enterprise Multimodal RAG</h1>
+    <p>Search the indexed knowledge base.</p>
+    <input id="query" size="40" placeholder="Enter a query" />
+    <button onclick="search()">Search</button>
+    <div id="results"></div>
+
+    <script>
+      async function search() {
+        const query = document.getElementById('query').value;
+        const results = document.getElementById('results');
+        results.innerHTML = 'Searching...';
+
+        try {
+          const response = await fetch('/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query, top_k: 3 })
+          });
+
+          const data = await response.json();
+          if (!data.length) {
+            results.innerHTML = '<p>No results.</p>';
+            return;
+          }
+
+          results.innerHTML = data.map(item => `
+            <div class="card">
+              <strong>${item.text}</strong>
+              <div>Media: ${item.media_path || 'None'}</div>
+            </div>
+          `).join('');
+        } catch (error) {
+          results.innerHTML = '<p>Search failed.</p>';
+        }
+      }
+    </script>
+  </body>
+</html>
